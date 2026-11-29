@@ -234,6 +234,13 @@ void FGameScreen::Update(float DeltaTime)
 
 	sf::FloatRect NewPlayerBounds(NewPosition.x - 10.f, NewPosition.y - 10.f, 20.f, 20.f);
 
+	sf::Vector2f TopLeft = sf::Vector2f{NewPlayerBounds.left, NewPlayerBounds.top};
+	sf::Vector2f TopRight = sf::Vector2f{NewPlayerBounds.left + NewPlayerBounds.width, NewPlayerBounds.top};
+	sf::Vector2f BottomLeft = sf::Vector2f{NewPlayerBounds.left, NewPlayerBounds.top + NewPlayerBounds.height};
+	sf::Vector2f BottomRight = sf::Vector2f{NewPlayerBounds.left + NewPlayerBounds.width, NewPlayerBounds.top + NewPlayerBounds.height};
+
+	std::array<sf::Vector2f, 4> RayCheck = { TopLeft, TopRight, BottomLeft, BottomRight };
+
 	OverlappingObject();
 
 	for (const auto& CollisionObject : CollisionRectangles)
@@ -247,7 +254,17 @@ void FGameScreen::Update(float DeltaTime)
 
 	for (const auto& CollisionObject : CollisionPolygons)
 	{
-		
+		for (const auto& Point : RayCheck)
+		{
+			if (IsInsidePolygon(Point, CollisionObject))
+			{
+				bBlocked = true;
+				break;
+			}
+
+		}
+
+		if (bBlocked) break;
 	}
 
 	if (!bBlocked)
@@ -532,9 +549,38 @@ void FGameScreen::UpdateCharacter()
 		ToUpper("\nClass: " + CharacterSheet->GetCharacterReference().CharClass.ClassName));
 }
 
-bool FGameScreen::IsInsidePolygon(const sf::Vector2f& Point, std::vector<sf::Vector2f>& CollisionPolygon)
+bool FGameScreen::IsInsidePolygon(const sf::Vector2f& Point, const std::vector<sf::Vector2f>& CollisionPolygon)
 {
-	return false;
+	if (CollisionPolygon.empty())
+	{
+		return true;
+	}
+
+	int IntersectionCount = 0;
+
+	for (size_t i = 0; i < CollisionPolygon.size(); i++)
+	{
+		sf::Vector2f CurrentVertex = CollisionPolygon[i];
+		sf::Vector2f NextVertex = CollisionPolygon[(i + 1) % CollisionPolygon.size()];
+
+		if ((CurrentVertex.y > Point.y) != (NextVertex.y > Point.y))
+		{
+			float EdgeFraction = (Point.y - CurrentVertex.y) / (NextVertex.y - CurrentVertex.y);
+			float IntersectionX = CurrentVertex.x + ((NextVertex.x - CurrentVertex.x) * EdgeFraction);
+
+			if (IntersectionX > Point.x)
+			{
+				IntersectionCount++;
+			}
+		}
+	}
+
+	if (IntersectionCount % 2 != 1)
+	{
+		return false;
+	}
+
+	return true;
 }
 
 void FGameScreen::GenerateForest()
