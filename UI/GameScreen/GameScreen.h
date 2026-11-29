@@ -124,7 +124,7 @@ private:
 	//Collision
 	std::vector<std::vector<sf::Vector2f>> CollisionPolygons;
 	std::vector<sf::FloatRect> CollisionRectangles;
-	bool IsInsidePolygon(const sf::Vector2f& Point, std::vector<sf::Vector2f>& CollisionPolygon);
+	bool IsInsidePolygon(const sf::Vector2f& Point, const std::vector<sf::Vector2f>& CollisionPolygon);
 
 	//pausemenu
 	sf::RectangleShape PauseBackground;
