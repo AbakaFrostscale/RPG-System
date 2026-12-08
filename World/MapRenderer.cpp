@@ -15,18 +15,15 @@ FMapRenderer::FMapRenderer()
 {
 }
 
-void FMapRenderer::Draw(sf::RenderTarget& RenderTarget) const
+void FMapRenderer::DrawTile(sf::RenderTarget& RenderTarget, const FTileInfo& Tile) const
 {
 	sf::Sprite TileToDraw;
 
-	for (const auto& Tile : TileInfo)
-	{
-		TileToDraw.setTexture(TextureInfo.at(Tile.TilePath));
-		TileToDraw.setTextureRect(sf::IntRect(Tile.TilePosition.x, Tile.TilePosition.y, Tile.TileSize.x, Tile.TileSize.y));
-		TileToDraw.setPosition(Tile.WorldPosition.x, Tile.WorldPosition.y);
+	TileToDraw.setTexture(TextureInfo.at(Tile.TilePath));
+	TileToDraw.setTextureRect(sf::IntRect(Tile.TilePosition.x, Tile.TilePosition.y, Tile.TileSize.x, Tile.TileSize.y));
+	TileToDraw.setPosition(Tile.WorldPosition.x, Tile.WorldPosition.y);
 
-		RenderTarget.draw(TileToDraw);
-	}
+	RenderTarget.draw(TileToDraw);
 }
 
 void FMapRenderer::LoadTilesets(const std::vector<tmx::Tileset>& CurrentTileset)
@@ -96,6 +93,7 @@ void FMapRenderer::LoadTilesets(const std::vector<tmx::Tileset>& CurrentTileset)
 
 							TileInfo.push_back({
 							TileDef.imagePath,
+							Layer->getName(),
 							sf::Vector2u{ TileDef.imagePosition.x, TileDef.imagePosition.y },
 							sf::Vector2u{ TileDef.imageSize.x, TileDef.imageSize.y },
 							WorldPosition});

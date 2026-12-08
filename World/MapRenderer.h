@@ -28,6 +28,7 @@ struct FTileSetData
 struct FTileInfo
 {
 	std::string TilePath;
+	std::string LayerName;
 	sf::Vector2u TilePosition;
 	sf::Vector2u TileSize;
 	sf::Vector2f WorldPosition;
@@ -40,8 +41,10 @@ public:
 	FMapRenderer();
 	
 	void SetMap(const tmx::Map& MapToRender) { Map = &MapToRender; }
-	void Draw(sf::RenderTarget& RenderTarget) const;
+	void DrawTile(sf::RenderTarget& RenderTarget, const FTileInfo& Tile) const;
 	void LoadTilesets(const std::vector<tmx::Tileset>& CurrentTileset);
+
+	const std::vector<FTileInfo>& GetTileInfo() const { return TileInfo; }
 
 private:
 	std::vector<FTileSetData> Tilesets;
