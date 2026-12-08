@@ -3,6 +3,7 @@
 #include <cmath>
 #include <random>
 #include <algorithm>
+#include <variant>
 #include <cctype>
 #include <Core/LoadExternalData.h>
 #include <tmxlite/Map.hpp>
@@ -66,8 +67,6 @@ FGameScreen::FGameScreen()
 }
 
 FGameScreen::~FGameScreen() = default;
-
-
 
 void FGameScreen::HandleInput(const sf::Event& event)
 {
@@ -328,6 +327,11 @@ void FGameScreen::Update(float DeltaTime)
 
 void FGameScreen::Draw(sf::RenderWindow& window)
 {
+	struct FDrawInfo
+	{
+		std::variant<sf::Sprite*, const FTileInfo*> Object;
+		float YPosition;
+	};
 
 	float HalfWidth = ScreenWidth / 2.f;
 	float HalfHeight = ScreenHeight / 2.f;
@@ -345,19 +349,55 @@ void FGameScreen::Draw(sf::RenderWindow& window)
 
 	window.setView(Camera);
 
-	MapRenderer->Draw(window);
+	std::vector<FDrawInfo> ObjectToSort;
+
+	for (const auto& TileInfo : MapRenderer->GetTileInfo())
+	{
+		if (TileInfo.LayerName == "GroundDetail" || TileInfo.LayerName == "Buildings")
+		{
+			ObjectToSort.push_back({&TileInfo, TileInfo.WorldPosition.y});
+		}
+		else if (TileInfo.LayerName == "Ground")
+		{
+			MapRenderer->DrawTile(window, TileInfo);
+		}
+	}
+
+	ObjectToSort.push_back({ &PlayerSprite, PlayerPosition.y });
+
+	std::sort(ObjectToSort.begin(), ObjectToSort.end(), [](const FDrawInfo& A, const FDrawInfo& B)
+	{
+			return A.YPosition < B.YPosition;
+	});
+
+	for (const FDrawInfo& DrawInfo : ObjectToSort)
+	{
+		std::visit([&window, this](auto* Object) 
+		{
+			using T = std::remove_pointer_t<decltype(Object)>;
+
+			if constexpr (std::is_same_v<T, sf::Sprite>)
+			{
+				window.draw(*Object);
+			}
+			else if constexpr (std::is_same_v<T,const FTileInfo>)
+			{
+				MapRenderer->DrawTile(window, *Object);
+			}
+		}, DrawInfo.Object);
+	}
 	
+	for (const auto& TileInfo : MapRenderer->GetTileInfo())
+	{
+		if (TileInfo.LayerName == "Foreground" || TileInfo.LayerName == "Chimney")
+		{
+			MapRenderer->DrawTile(window, TileInfo);
+		}
+	}
+
 	for (const auto& Rect : CollisionRectangles)
 	{
 		sf::RectangleShape CollisionRect;
-
-		CollisionRect.setSize(Rect.getSize());
-		CollisionRect.setPosition(Rect.getPosition());
-		CollisionRect.setOutlineThickness(3.f);
-		CollisionRect.setOutlineColor(sf::Color::Red);
-		CollisionRect.setFillColor(sf::Color::Transparent);
-
-		window.draw(CollisionRect);
 	}
 
 	for (const auto& Polygon : CollisionPolygons)
@@ -372,15 +412,8 @@ void FGameScreen::Draw(sf::RenderWindow& window)
 
 			PointIndex++;
 		}
-		
-		CollisionPolygon.setOutlineThickness(3.f);
-		CollisionPolygon.setOutlineColor(sf::Color::Yellow);
-		CollisionPolygon.setFillColor(sf::Color::Transparent);
-
-		window.draw(CollisionPolygon);
 	}
 
-	window.draw(PlayerSprite);
 
 	window.setView(window.getDefaultView());
 
@@ -460,11 +493,6 @@ void FGameScreen::Draw(sf::RenderWindow& window)
 			
 			window.draw(MenuOptionText);
 		}
-	}
-
-	if (CurrentGameMode == EGameMode::EGMCrafting)
-	{
-		DrawScreen(window, CraftingText, CraftingBackground, CraftingMenu);
 	}
 
 	if (CurrentGameMode == EGameMode::EGMOptions)

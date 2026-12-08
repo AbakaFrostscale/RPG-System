@@ -1,23 +1,23 @@
 {
     "activeFile": "Maps/Frontier_Town.tmx",
     "expandedProjectPaths": [
-        "Props/Buildings/Doors",
-        "Props/Barrels and Crates",
-        ".",
-        "Tiles - Ground/Road",
-        "Tiles - Ground",
-        "Props/Buildings",
-        "Props/Fences",
-        "Props/Plants",
-        "Tiles - Ground/Roof",
+        "Props/Buildings/Windows",
+        "Tiles - Ground/Walls",
         "Tiles - Ground/Grass",
         "Tiles - Ground/Stone",
-        "Props",
-        "Props/Buildings/Windows",
-        "Props/Misc",
         "Props/Buildings/Chimney",
+        "Tiles - Ground/Roof",
+        "Props",
+        "Props/Buildings",
+        "Tiles - Ground/Road",
+        "Props/Plants",
+        "Tiles - Ground",
         "Maps",
-        "Tiles - Ground/Walls"
+        "Props/Fences",
+        ".",
+        "Props/Buildings/Doors",
+        "Props/Misc",
+        "Props/Barrels and Crates"
     ],
     "file.lastUsedOpenFilter": "All Files (*)",
     "fileStates": {
@@ -26,10 +26,10 @@
         },
         "Maps/Frontier_Town.tmx": {
             "scale": 1,
-            "selectedLayer": 2,
+            "selectedLayer": 6,
             "viewCenter": {
-                "x": 821,
-                "y": 1155
+                "x": 797,
+                "y": 674
             }
         },
         "Maps/Frontier_Town.tmx#Grass - Shade Top": {
