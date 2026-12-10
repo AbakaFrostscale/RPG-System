@@ -1,0 +1,95 @@
+{
+    "activeFile": "Maps/Frontier_Town.tmx",
+    "expandedProjectPaths": [
+        "Tiles/Buildings",
+        "Tiles/Ground",
+        ".",
+        "Maps",
+        "Tiles/Props/Market",
+        "Tiles",
+        "Tiles/Props"
+    ],
+    "fileStates": {
+        "Maps/Cabin_Exterior.tsx": {
+            "scaleInDock": 0.0625,
+            "scaleInEditor": 1
+        },
+        "Maps/Frontier_Town.tmx": {
+            "expandedGroupLayers": [
+                23,
+                29,
+                27,
+                28,
+                26
+            ],
+            "scale": 0.75,
+            "selectedLayer": 8,
+            "viewCenter": {
+                "x": 684,
+                "y": 1722.6666666666665
+            }
+        },
+        "Tiles/Buildings/Props_Decor.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Tiles/Buildings/Roofs.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Tiles/Buildings/Walls.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Tiles/Ground/Cabin_Exterior.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Tiles/Ground/Ground.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Tiles/Ground/Ground_2.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "Tiles/Props/Market/Outside_C.tsx": {
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        }
+    },
+    "last.imagePath": "D:/Coding/RPG-System/Assets/Environment/MedievalVillageExteriorv1.0/MedievalVillageExteriorv1.0/RawAssets",
+    "map.height": 15,
+    "map.lastUsedFormat": "tmx",
+    "map.tileHeight": 48,
+    "map.tileWidth": 48,
+    "map.width": 55,
+    "openFiles": [
+        "Maps/Frontier_Town.tmx",
+        "Tiles/Ground/Ground.tsx",
+        "Tiles/Ground/Ground_2.tsx",
+        "Tiles/Buildings/Walls.tsx",
+        "Tiles/Buildings/Props_Decor.tsx",
+        "Tiles/Buildings/Roofs.tsx"
+    ],
+    "project": "Wayfarer's Oath.tiled-project",
+    "recentFiles": [
+        "Tiles/Buildings/Roofs.tsx",
+        "Tiles/Buildings/Props_Decor.tsx",
+        "Tiles/Buildings/Walls.tsx",
+        "Tiles/Ground/Ground_2.tsx",
+        "Tiles/Ground/Ground.tsx",
+        "Maps/Frontier_Town.tmx",
+        "Tiles/Props/Market/Outside_C.tsx",
+        "Maps/Cabin_Exterior.tsx",
+        "Tiles/Ground/Cabin_Exterior.tsx"
+    ],
+    "tileset.lastUsedFormat": "tsx",
+    "tileset.tileSize": {
+        "height": 24,
+        "width": 24
+    },
+    "tileset.type": 0
+}

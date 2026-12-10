@@ -307,7 +307,7 @@ void FGameScreen::Update(float DeltaTime)
 	}
 
 	PlayerSprite.setTextureRect(sf::IntRect(FrameWidth * CurrentFrame, FrameHeight* CurrentAnimationRow, FrameWidth, FrameHeight));
-	PlayerSprite.setOrigin(PlayerBounds.width / 2.f, PlayerBounds.height / 2.f);
+	PlayerSprite.setOrigin(PlayerBounds.width / 2.f, PlayerBounds.height);
 	
 	float HalfWidth = ScreenWidth / 2.f;
 	float HalfHeight = ScreenHeight / 2.f;
@@ -355,7 +355,7 @@ void FGameScreen::Draw(sf::RenderWindow& window)
 	{
 		if (TileInfo.LayerName == "GroundDetail" || TileInfo.LayerName == "Buildings")
 		{
-			ObjectToSort.push_back({&TileInfo, TileInfo.WorldPosition.y});
+			ObjectToSort.push_back({&TileInfo, TileInfo.WorldPosition.y + TileInfo.TileSize.y});
 		}
 		else if (TileInfo.LayerName == "Ground")
 		{
@@ -365,7 +365,7 @@ void FGameScreen::Draw(sf::RenderWindow& window)
 
 	ObjectToSort.push_back({ &PlayerSprite, PlayerPosition.y });
 
-	std::sort(ObjectToSort.begin(), ObjectToSort.end(), [](const FDrawInfo& A, const FDrawInfo& B)
+	std::stable_sort(ObjectToSort.begin(), ObjectToSort.end(), [](const FDrawInfo& A, const FDrawInfo& B)
 	{
 			return A.YPosition < B.YPosition;
 	});
@@ -413,7 +413,6 @@ void FGameScreen::Draw(sf::RenderWindow& window)
 			PointIndex++;
 		}
 	}
-
 
 	window.setView(window.getDefaultView());
 
