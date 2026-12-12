@@ -1,13 +1,13 @@
 {
     "activeFile": "Maps/Frontier_Town.tmx",
     "expandedProjectPaths": [
-        "Tiles/Buildings",
         "Tiles/Ground",
-        ".",
-        "Maps",
         "Tiles/Props/Market",
+        "Maps",
         "Tiles",
-        "Tiles/Props"
+        "Tiles/Buildings",
+        "Tiles/Props",
+        "."
     ],
     "fileStates": {
         "Maps/Cabin_Exterior.tsx": {
@@ -16,21 +16,22 @@
         },
         "Maps/Frontier_Town.tmx": {
             "expandedGroupLayers": [
-                23,
-                29,
+                22,
                 27,
+                29,
+                26,
                 28,
-                26
+                23
             ],
-            "scale": 0.75,
-            "selectedLayer": 8,
+            "scale": 0.25,
+            "selectedLayer": 9,
             "viewCenter": {
-                "x": 684,
-                "y": 1722.6666666666665
+                "x": 298,
+                "y": 1444
             }
         },
         "Tiles/Buildings/Props_Decor.tsx": {
-            "scaleInDock": 1,
+            "scaleInDock": 0.5,
             "scaleInEditor": 1
         },
         "Tiles/Buildings/Roofs.tsx": {
